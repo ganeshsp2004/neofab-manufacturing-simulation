@@ -1,399 +1,236 @@
-# Manufacturing Line Simulation - Enhanced Edition
+# 🏭 Manufacturing Line Simulation — Enhanced Edition
 
-A comprehensive, production-ready web application that simulates the flow of goods through a manufacturing line. The system features a robust FastAPI backend with real-time WebSocket support, and a stunning React frontend with advanced 3D visualization using Three.js and React Three Fiber.
+A comprehensive, production-ready web application that **simulates the flow of goods through a manufacturing line**.  
+The system features a **FastAPI backend** with **real-time WebSocket support**, and a **modern React frontend** with immersive **3D visualization using Three.js and React Three Fiber**.
 
-## ✨ Key Features
+---
 
-- **Real-time 3D Visualization**: Beautiful 3D factory floor with animated machines, items, and conveyor belts
-- **WebSocket Support**: Real-time updates without polling for better performance
-- **Advanced Metrics**: Real-time charts, utilization tracking, bottleneck detection
-- **Interactive Controls**: Speed control, generation rate adjustment, machine parameter editing
-- **Modern UI**: Glassmorphism effects, smooth animations, gradient backgrounds
-- **Performance Optimized**: Optimized for RTX 3050 6GB VRAM and similar GPUs
-- **Keyboard Shortcuts**: Quick controls for common actions
-- **Dynamic Machine Management**: Add/remove machines on the fly
+## ✨ Key Highlights
 
-## Features
+- **Real-Time 3D Visualization**: Fully interactive 3D factory floor with animated machines, items, and conveyors  
+- **WebSocket + Fallback Polling**: Real-time updates via WebSocket, with intelligent polling fallback for reliability  
+- **Dynamic Machine Management**: Add, edit, or remove machines during simulation  
+- **Config Save & Load**: Persist and reload full line configurations  
+- **Advanced Metrics Dashboard**: Throughput, utilization, cycle time, and bottleneck insights  
+- **Interactive Controls**: Adjust simulation speed, generation rate, and machine parameters  
+- **Multiple Item Types**: Visual differentiation between Standard, Premium, and Express items  
+- **Modern UI**: Glassmorphic design, animated transitions, gradient backgrounds  
+- **Performance Optimized**: Efficient rendering tuned for GPUs like RTX 3050 6GB VRAM  
+- **Keyboard Shortcuts**: Start, pause, reset, and adjust speed easily  
 
-- **3D Visualization**: Real-time 3D visualization of machines and items moving through the production line
-- **Simulation Control**: Start, pause, and resume the simulation
-- **Machine Management**: View and update machine parameters (takt_time, buffer) in real-time
-- **Real-time Metrics**: Monitor throughput, cycle time, items in system, and completion status
-- **RESTful API**: Clean API design with well-structured endpoints
+---
 
-## Project Structure
+## 🚀 Features Overview
+
+| Category | Description |
+|-----------|--------------|
+| **3D Visualization** | Real-time factory floor with smooth object animation |
+| **Simulation Control** | Start, pause, resume, or reset with one click or key |
+| **Machine Management** | Edit takt time, buffer sizes, add or delete machines live |
+| **Metrics Dashboard** | Live throughput, utilization, bottleneck, and cycle-time graphs |
+| **Config Management** | Save and load production line setups easily |
+| **WebSocket Updates** | High-frequency state refresh for smooth visualization |
+| **Fallback Polling** | Automatically switches to REST polling if WebSocket fails |
+
+---
+
+## 🧩 Project Structure
 
 ```
 .
 ├── backend/
-│   ├── main.py              # FastAPI application with simulation logic
-│   └── requirements.txt     # Python dependencies
+│   ├── main.py              # FastAPI app with simulation engine
+│   └── requirements.txt     # Backend dependencies
 ├── frontend/
 │   ├── src/
-│   │   ├── components/      # React components
-│   │   ├── App.jsx          # Main application component
+│   │   ├── components/      # React components (3D + UI)
+│   │   ├── App.jsx          # Root component
 │   │   └── main.jsx         # Entry point
-│   ├── package.json         # Node.js dependencies
-│   └── vite.config.js       # Vite configuration
-└── README.md                # This file
+│   ├── package.json         # Frontend dependencies
+│   └── vite.config.js       # Build configuration
+├── README.md
+└── DEMO_PLAN.md             # Detailed 25-min presentation guide
 ```
 
-## Setup Instructions
+---
+
+## ⚙️ Setup Instructions
 
 ### Prerequisites
-
-- Python 3.8 or higher
-- Node.js 16 or higher
+- Python **3.9+**
+- Node.js **16+**
 - npm or yarn
-- Modern GPU (optimized for RTX 3050 6GB VRAM)
+- Modern GPU (recommended: RTX 3050 6GB or equivalent)
 
 ### Backend Setup
-
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-
-2. Create a virtual environment (recommended):
-   ```bash
-   python -m venv venv
-   ```
-
-3. Activate the virtual environment:
-   - On Windows:
-     ```bash
-     venv\Scripts\activate
-     ```
-   - On macOS/Linux:
-     ```bash
-     source venv/bin/activate
-     ```
-
-4. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. Run the backend server:
-   ```bash
-   python main.py
-   ```
-
-   The backend will start on `http://localhost:8000`
-
-   Alternatively, you can use uvicorn directly:
-   ```bash
-   uvicorn main:app --reload --host 0.0.0.0 --port 8000
-   ```
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+> The backend runs on **http://localhost:8000**
 
 ### Frontend Setup
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-   The frontend will start on `http://localhost:3000`
-
-## 🚀 New Features in Enhanced Edition
-
-### Backend Enhancements
-- **WebSocket Support**: Real-time state updates via WebSocket (`/ws`)
-- **Reset Simulation**: `POST /reset_simulation` - Reset all state
-- **Speed Control**: `POST /set_speed` - Adjust simulation speed (0.5x - 5x)
-- **Generation Rate**: `POST /set_generation_rate` - Control item generation rate
-- **Machine Management**: `POST /add_machine`, `DELETE /machine/{id}` - Dynamic machine management
-- **Enhanced Metrics**: Utilization tracking, bottleneck detection, wait time analysis
-
-### Frontend Enhancements
-- **Real-time Charts**: Throughput and utilization charts using Recharts
-- **Modern UI**: Glassmorphism, gradients, smooth animations
-- **Enhanced 3D**: Conveyor belts, animated machines, particle effects
-- **Interactive Controls**: Sliders, visual indicators, machine selection
-- **Keyboard Shortcuts**: Space (Start/Pause), Ctrl+R (Reset), +/- (Speed)
-- **Connection Status**: Real-time WebSocket connection indicator
-- **Error Handling**: User-friendly error messages and retry mechanisms
-
-## API Endpoints
-
-### GET /machines
-Returns all machine data and their parameters.
-
-**Response:**
-```json
-{
-  "machines": [
-    {
-      "id": 1,
-      "name": "Cutting",
-      "next": 2,
-      "takt_time": 5.0,
-      "buffer": 2,
-      "in_progress": 0,
-      "completed": 0
-    },
-    ...
-  ]
-}
+```bash
+cd frontend
+npm install
+npm run dev
 ```
+> The frontend runs on **http://localhost:3000**
 
-### POST /update_machine
-Updates machine parameters.
+---
 
-**Request Body:**
-```json
-{
-  "id": 2,
-  "takt_time": 6.5,
-  "buffer": 3
-}
-```
+## 🧠 Core Backend Features
 
-**Response:**
-```json
-{
-  "message": "Machine updated",
-  "machine": { ... }
-}
-```
+| Endpoint | Method | Description |
+|-----------|---------|-------------|
+| `/machines` | GET | Fetch all machine configurations |
+| `/update_machine` | POST | Update machine parameters |
+| `/add_machine` | POST | Add a new machine dynamically |
+| `/machine/{id}` | DELETE | Delete a machine |
+| `/start_simulation` | POST | Start/resume simulation |
+| `/pause_simulation` | POST | Pause the simulation |
+| `/reset_simulation` | POST | Reset to initial state |
+| `/set_speed` | POST | Adjust simulation speed (0.5x–5x) |
+| `/set_generation_rate` | POST | Change item generation rate |
+| `/save_config` | POST | Save the current factory setup |
+| `/load_config` | POST | Load a saved configuration |
+| `/saved_configs` | GET | List available saved configurations |
+| `/state` | GET | Retrieve full simulation snapshot |
+| `/ws` | WebSocket | Stream live updates every 100ms |
 
-### POST /start_simulation
-Starts or resumes the simulation.
+---
 
-**Response:**
-```json
-{
-  "message": "Simulation started"
-}
-```
+## 🏗️ Simulation Logic
 
-### POST /pause_simulation
-Pauses the simulation.
+1. **Continuous Time Loop**  
+   The backend runs a continuous simulation thread updating every 100ms.
+2. **Item Flow**  
+   Items move through machines sequentially, respecting takt times and buffer constraints.
+3. **Buffer Management**  
+   Machines hold items if the next stage buffer is full, automatically relieving when space opens.
+4. **Thread Safety**  
+   State updates are guarded by locks for concurrency-safe access.
+5. **Metrics Calculation**  
+   - **Throughput:** Items completed ÷ elapsed time  
+   - **Utilization:** Active time ÷ total time  
+   - **Cycle Time:** Average completion time per item  
+   - **Bottleneck:** Machine with highest waiting ratio
+6. **Config System**  
+   Save and restore configurations of the entire line for easy testing or demos.
 
-**Response:**
-```json
-{
-  "message": "Simulation paused"
-}
-```
+---
 
-### GET /state
-Returns the current state snapshot of the simulation.
+## 🎨 Frontend Overview
 
-**Response:**
-```json
-{
-  "timestamp": 120.0,
-  "items_in_system": 5,
-  "throughput": 0.8,
-  "total_completed": 7,
-  "avg_cycle_time": 15.5,
-  "simulation_speed": 1.0,
-  "item_generation_rate": 0.5,
-  "machine_utilization": {
-    "1": 85.5,
-    "2": 72.3,
-    "3": 90.1
-  },
-  "wait_times": {
-    "1": 0.5,
-    "2": 1.2,
-    "3": 0.3
-  },
-  "bottleneck_machine_id": 2,
-  "machines": [
-    {
-      "id": 1,
-      "status": "processing",
-      "in_progress": 1,
-      "completed": 10,
-      "utilization": 85.5
-    },
-    ...
-  ],
-  "item_positions": [...],
-  "simulation_running": true,
-  "simulation_paused": false
-}
-```
+- Built using **React 18 + Vite + React Three Fiber**
+- Uses **Recharts** for metrics visualization and **Framer Motion** for animations
+- Components include:
+  - `FactoryScene` (3D visualization)
+  - `Machine`, `Item`, and `ConveyorBelt` components
+  - `ControlPanel` (simulation controls)
+  - `MetricsDisplay` (charts, bottleneck alerts)
+- UI supports both mouse interaction and keyboard shortcuts.
 
-### POST /reset_simulation
-Resets the simulation to initial state.
+---
 
-**Response:**
-```json
-{
-  "message": "Simulation reset"
-}
-```
+## 🎮 Controls
 
-### POST /set_speed
-Sets the simulation speed multiplier.
+| Action | Key/Interaction |
+|--------|------------------|
+| Start/Pause | `Space` |
+| Reset | `Ctrl + R` |
+| Increase Speed | `+` |
+| Decrease Speed | `-` |
+| Rotate Camera | Click + Drag |
+| Zoom | Mouse Scroll |
+| Edit Machine | Click a machine → Adjust parameters in panel |
 
-**Request Body:**
-```json
-{
-  "speed": 2.0
-}
-```
+---
 
-**Response:**
-```json
-{
-  "message": "Simulation speed set to 2.0x",
-  "speed": 2.0
-}
-```
+## 📊 Metrics Dashboard
+Displays real-time and historical data:
+- Throughput (items/sec)
+- Average cycle time
+- Items currently in system
+- Machine utilization (%)
+- Bottleneck machine indicator
+- Live utilization trends (last 60 seconds)
 
-### POST /set_generation_rate
-Sets the item generation rate (items per second).
+---
 
-**Request Body:**
-```json
-{
-  "rate": 1.0
-}
-```
+## 🧪 Advanced Frontend Features
 
-### POST /add_machine
-Adds a new machine to the simulation.
+- **Real-Time 3D Scene Updates:** Items move smoothly between machines  
+- **Dynamic Lighting & Effects:** Subtle lighting and glow for visual appeal  
+- **Glassmorphic UI Panels:** Semi-transparent panels for a futuristic look  
+- **Error Banner:** Frontend gracefully handles connection or backend errors  
+- **Auto-Reconnect:** WebSocket automatically retries if connection drops  
 
-**Request Body:**
-```json
-{
-  "name": "Quality Control",
-  "next": 3,
-  "takt_time": 4.0,
-  "buffer": 2
-}
-```
+---
 
-### DELETE /machine/{machine_id}
-Removes a machine from the simulation.
+## 🗂️ Configurations & Item Types
+- Save current line configuration with name and description  
+- Load configurations instantly for different test scenarios  
+- Support for **multiple item types** with distinct processing colors and rates  
 
-### WebSocket /ws
-Real-time WebSocket connection for live state updates. Connects automatically and sends state updates every 100ms.
+---
 
-## Simulation Approach
+## 💻 Technical Stack
 
-### Design Choices
+| Layer | Tools |
+|--------|-------|
+| **Frontend** | React, Three.js, React Three Fiber, Recharts, Framer Motion, Vite |
+| **Backend** | FastAPI, Python 3.9+, Uvicorn, Threading |
+| **Communication** | REST + WebSocket |
+| **Visualization** | 3D factory with interactive controls |
+| **Persistence** | JSON-based saved configurations |
 
-1. **Time-based Simulation**: The simulation uses a continuous time model that updates every 100ms. This provides smooth visualization while maintaining reasonable performance.
+---
 
-2. **Item Flow**: Items are automatically generated and enter the first machine. Each machine processes items for its `takt_time` duration before moving them to the next machine (if the buffer isn't full).
+## 🚀 Future Enhancements
 
-3. **Buffer Management**: Each machine has a buffer limit. If the next machine's buffer is full, items remain at the current machine until space becomes available.
+- Multi-line factory support (parallel production lines)  
+- Persistent metrics (database storage)  
+- Predictive bottleneck analytics  
+- Machine learning optimization for takt times  
+- Multi-user collaboration  
 
-4. **Threading**: The simulation runs in a background thread to avoid blocking the API server. This allows the API to remain responsive while the simulation runs continuously.
+---
 
-5. **State Management**: Machine state is protected with locks to ensure thread-safe access when the simulation updates machine data concurrently with API requests.
+## 🧰 Troubleshooting
 
-6. **3D Visualization**: The frontend uses React Three Fiber for declarative 3D rendering. Machines are represented as boxes, and items are shown as spheres that move between machines based on their processing progress.
+| Issue | Possible Fix |
+|--------|---------------|
+| **Backend not starting** | Ensure port 8000 free & all dependencies installed |
+| **Frontend not connecting** | Check CORS and backend URL in App.jsx |
+| **No items visible** | Ensure simulation started and generation rate > 0 |
+| **Charts missing** | Run `npm install recharts` |
+| **Animations lag** | Lower item generation rate or simulation speed |
 
-### Metrics Calculation
+---
 
-- **Throughput**: Calculated as total completed items divided by simulation time
-- **Cycle Time**: Average time for items to complete processing at each machine
-- **Utilization**: Implicitly shown through machine status (processing vs idle)
+## ✅ Submission Alignment (NeoFab Requirements)
 
-## Usage
+| Requirement | Status |
+|--------------|---------|
+| FastAPI backend with simulation | ✅ |
+| Real-time frontend with React + 3D | ✅ |
+| Live machine editing | ✅ |
+| Metrics tracking | ✅ |
+| Bottleneck detection | ✅ |
+| Start/Pause/Reset controls | ✅ |
+| Configuration save/load | ✅ |
+| WebSocket streaming | ✅ |
+| Assignment deliverables | ✅ Fully aligned |
 
-1. Start both the backend and frontend servers (see Setup Instructions above)
+---
 
-2. Open your browser to `http://localhost:3000`
+## 👨‍💻 Author
 
-3. Click "Start" to begin the simulation
-
-4. Watch items flow through the machines in the stunning 3D visualization
-
-5. Use the control panel to:
-   - **Start/Pause/Reset** the simulation
-   - **Adjust speed** using the speed slider (0.5x - 5x)
-   - **Control generation rate** to adjust item flow
-   - **Edit machine parameters** (takt_time, buffer) with intuitive sliders
-   - **Select machines** by clicking them in the 3D view or control panel
-   - **Monitor real-time metrics** with live charts
-
-6. **Keyboard Shortcuts**:
-   - `Space`: Start/Pause simulation
-   - `Ctrl+R` / `Cmd+R`: Reset simulation
-   - `+` / `-`: Increase/Decrease speed
-
-7. Items appear as animated spheres with color-coded progress. Machines show:
-   - Green when processing
-   - Gray when idle
-   - Blue when selected
-   - Rotating gears and pulsing lights when active
-   - Utilization percentages
-   - Buffer capacity indicators
-
-## Controls
-
-- **Mouse**: Click and drag to rotate the 3D view
-- **Scroll**: Zoom in/out
-- **Start/Resume Button**: Begin or continue the simulation
-- **Pause Button**: Pause the running simulation
-- **Edit Button**: Modify machine parameters (takt_time and buffer)
-
-## Technical Stack
-
-### Backend
-- **FastAPI**: Modern, fast web framework for building APIs
-- **Python 3.8+**: Programming language
-- **Threading**: For background simulation execution
-
-### Frontend
-- **React 18**: UI library
-- **React Three Fiber**: React renderer for Three.js
-- **Three.js**: 3D graphics library
-- **Vite**: Build tool and dev server
-- **@react-three/drei**: Useful helpers for React Three Fiber
-
-## Future Enhancements (Optional Extensions)
-
-The following features could be added for extra functionality:
-
-- **Dynamic Line Editing**: Add or remove machines via the UI
-- **Historical Metrics**: Graph throughput or utilization over time
-- **Persistence**: Save and restore simulation state
-- **WebSockets**: Stream updates instead of polling for better real-time performance
-- **Multiple Flows**: Support multiple item types or parallel production lines
-
-## Notes
-
-- The simulation limits total items to 100 for demo purposes (can be adjusted in `backend/main.py`)
-- Machine positions are spaced 3 units apart in the 3D visualization
-- The frontend polls the `/state` endpoint every second for updates
-- CORS is enabled for localhost development
-
-## Troubleshooting
-
-**Backend won't start:**
-- Ensure port 8000 is not in use
-- Check that all dependencies are installed correctly
-- Verify Python version is 3.8 or higher
-
-**Frontend won't start:**
-- Ensure port 3000 is not in use
-- Run `npm install` to ensure all dependencies are installed
-- Check that Node.js version is 16 or higher
-
-**No items appearing:**
-- Make sure the simulation is started (click "Start" button)
-- Check browser console for any errors
-- Verify backend is running and accessible
-
-**CORS errors:**
-- Ensure backend CORS middleware is configured correctly
-- Check that frontend is accessing the correct backend URL
+**Ganesh S P**  
+B.Tech CSE — MIT Manipal  
+📧 ganesh.sp764@gmail.com  
 
